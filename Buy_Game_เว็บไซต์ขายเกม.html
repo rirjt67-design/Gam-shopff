@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUY GAME | Gaming Store</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--card:#191f2c;--muted:#9aa4b5;--purple:#9b7bff;--line:#293244}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#111722;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:23px;letter-spacing:1px}.logo{width:42px;height:42px;border-radius:13px;background:#8058ef;display:grid;place-items:center;font-size:24px}
+.brand span{color:#b69cff}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--purple);color:#090811}button.secondary{background:#242c3b;color:#fff;border:1px solid #39445a}button:hover{filter:brightness(1.12)}
+.hero{margin-top:22px;padding:34px;border-radius:20px;background:radial-gradient(circle at 85% 20%,#4c347d 0,#24213c 28%,#171d2b 65%);border:1px solid #39314f;min-height:210px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:10px 0}.hero p{color:#c9c2e5;margin:8px 0}.hero .art{font-size:90px;filter:drop-shadow(0 8px 20px #0008)}
+.tag{display:inline-block;color:#d5c7ff;background:#493777;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:28px 0 16px}
+input{background:#171e2b;border:1px solid #354055;border-radius:10px;color:white;padding:11px 13px;min-width:0}
+#search{width:min(100%,340px)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{background:#202838;color:#d8ddec;border:1px solid #364155}.filters button.active{background:#8e6aff;color:#0b0913;border-color:#8e6aff}
+h2{font-size:22px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.product-art{height:125px;background:linear-gradient(140deg,#282344,#202c3b);display:grid;place-items:center;font-size:58px;position:relative}.product-art small{position:absolute;top:10px;left:10px;background:#4c397a;color:#e5dcff;padding:4px 8px;border-radius:99px;font-size:11px}
+.product-info{padding:14px}.product-info p{font-size:13px;color:var(--muted);min-height:38px;margin:6px 0}.price{font-size:20px;font-weight:850;color:#c2aaff;margin:10px 0}.product-info button{width:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}.hidden{display:none!important}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1a2230;border-radius:12px;padding:12px;margin:10px 0}.cart-row small{display:block;color:var(--muted);margin-top:4px}.remove{background:#492735;color:#ffd6df;padding:7px 10px}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px;margin-top:15px;font-size:18px}.total strong{color:#c2aaff;font-size:24px}
+.form{display:grid;gap:10px;margin-top:18px}.form input{width:100%}.notice{background:#163626;color:#c9ffdf;border:1px solid #276343;padding:14px;border-radius:12px;margin-top:14px}
+footer{text-align:center;color:#788396;border-top:1px solid var(--line);margin-top:45px;padding:25px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:600px){.wrap{padding:14px}.hero{padding:24px}.hero .art{font-size:60px}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo">🎮</div><div>BUY <span>GAME</span><div style="font-size:10px;color:#9aa4b5;letter-spacing:2px">YOUR GAMING STORE</div></div></div>
+  <button class="secondary" id="cartToggle">🛒 ตะกร้า <b id="cartCount">0</b></button>
+</div></header>
+<main class="wrap">
+  <section class="hero"><div><span class="tag">WELCOME TO BUY GAME</span><h1>LEVEL UP<br>YOUR GAME.</h1><p>เติมเกมง่าย ๆ เลือกไอเทมที่คุณต้องการได้ในที่เดียว</p></div><div class="art">👾</div></section>
+  <section id="store">
+    <div class="toolbar"><h2>🕹️ สินค้าแนะนำ</h2><input id="search" placeholder="ค้นหาสินค้า..."></div>
+    <div class="filters" id="filters">
+      <button class="active" data-cat="ทั้งหมด">ทั้งหมด</button><button data-cat="เติมเกม">เติมเกม</button><button data-cat="เกม">เกม</button><button data-cat="บัตรเกม">บัตรเกม</button>
+    </div>
+    <div style="height:16px"></div><div class="grid" id="products"></div>
+  </section>
+  <section id="cartPanel" class="panel hidden">
+    <div class="nav"><h2>🛒 ตะกร้าสินค้า</h2><button class="secondary" id="back">กลับหน้าร้าน</button></div>
+    <div id="cartItems"></div><div id="cartSummary"></div>
+    <form class="form" id="orderForm"><h2>ข้อมูลผู้สั่งซื้อ</h2><input id="customer" placeholder="ชื่อผู้สั่งซื้อ" required><input id="contact" placeholder="ช่องทางติดต่อ เช่น LINE" required><button type="submit">ยืนยันคำสั่งซื้อ (ทดลอง)</button></form>
+    <div id="orderNotice"></div>
+  </section>
+</main>
+<footer><b style="color:#c2aaff">BUY GAME</b><br>YOUR GAMING STORE<br>© 2026 BUY GAME. ALL RIGHTS RESERVED.</footer>
+<script>
+const products=[
+{id:1,name:"Free Fire Diamonds",desc:"แพ็กเพชรสำหรับเกม Free Fire",price:35,icon:"💎",tag:"ยอดนิยม",cat:"เติมเกม"},
+{id:2,name:"Roblox Robux",desc:"เติม Robux สำหรับ Roblox",price:59,icon:"🟩",tag:"ขายดี",cat:"เติมเกม"},
+{id:3,name:"Minecraft Premium",desc:"เกม Minecraft สำหรับสายสร้าง",price:199,icon:"⛏️",tag:"แนะนำ",cat:"เกม"},
+{id:4,name:"Steam Wallet",desc:"บัตรเติมเงิน Steam",price:100,icon:"🎮",tag:"ใหม่",cat:"บัตรเกม"},
+{id:5,name:"PUBG Mobile UC",desc:"ไอเทม UC สำหรับ PUBG Mobile",price:49,icon:"🪖",tag:"ยอดนิยม",cat:"เติมเกม"},
+{id:6,name:"Game Gift Card",desc:"บัตรของขวัญสำหรับเกม",price:50,icon:"🎁",tag:"พิเศษ",cat:"บัตรเกม"}];
+let cart=[],category="ทั้งหมด";
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString("th-TH")+" บาท";
+function renderProducts(){
+ const q=$("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="ทั้งหมด"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+ $("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-art"><small>${p.tag}</small>${p.icon}</div><div class="product-info"><b>${p.name}</b><p>${p.desc}</p><div class="price">${money(p.price)}</div><button onclick="addToCart(${p.id})">＋ เพิ่มลงตะกร้า</button></div></article>`).join(""):'<div class="empty">ไม่พบสินค้าที่ค้นหา</div>';
+}
+function addToCart(id){cart.push(products.find(p=>p.id===id));renderCart();$("cartCount").textContent=cart.length}
+function removeItem(i){cart.splice(i,1);renderCart();$("cartCount").textContent=cart.length}
+function renderCart(){
+ $("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><div>${p.icon} <b>${p.name}</b><small>${money(p.price)}</small></div><button class="remove" onclick="removeItem(${i})">ลบ</button></div>`).join(""):'<div class="empty">ยังไม่มีสินค้าในตะกร้า</div>';
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ $("cartSummary").innerHTML=cart.length?`<div class="total"><span>ยอดรวม</span><strong>${money(total)}</strong></div>`:"";
+}
+function showCart(show){$("store").classList.toggle("hidden",show);$("cartPanel").classList.toggle("hidden",!show);if(show)renderCart()}
+$("cartToggle").onclick=()=>showCart($("cartPanel").classList.contains("hidden"));
+$("back").onclick=()=>showCart(false);
+$("search").addEventListener("input",renderProducts);
+$("filters").addEventListener("click",e=>{if(e.target.matches("button")){category=e.target.dataset.cat;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b===e.target));renderProducts()}});
+$("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){$("orderNotice").innerHTML='<div class="notice">กรุณาเลือกสินค้าก่อนสั่งซื้อ</div>';return}
+const name=$("customer").value,contact=$("contact").value,total=cart.reduce((s,p)=>s+p.price,0);
+$("orderNotice").innerHTML=`<div class="notice">✓ บันทึกคำสั่งซื้อทดลองแล้ว<br>ชื่อ: ${escapeHtml(name)}<br>ติดต่อ: ${escapeHtml(contact)}<br>ยอดรวม: ${money(total)}<br><small>นี่เป็นเพียงการทดลอง ไม่มีการชำระเงินจริงหรือส่งคำสั่งซื้อไปยังร้านค้า</small></div>`;
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderProducts();renderCart();
+</script>
+</body></html>
